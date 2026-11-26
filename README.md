@@ -27,7 +27,7 @@ Site de fã inspirado no filme **Thor: Ragnarok** (2017), com visual de tempesta
 
 ## Publicação
 
-Site estático, publicado na Vercel sem build command.
+Site estático, publicado na Vercel sem build command: **[projeto-thor.vercel.app](https://projeto-thor.vercel.app)**
 
 ## Autor
 
