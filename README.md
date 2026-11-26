@@ -24,26 +24,6 @@ Site de fã inspirado no filme **Thor: Ragnarok** (2017), com visual de tempesta
 - **three.js** (WebGL) com o martelo em `.glb`
 - Fontes **Gravitas One**, **Bebas Neue** e **Roboto Mono**
 
-## Como rodar
-
-Não precisa de build. Como o 3D usa módulos ES, abra o site por um servidor local (e não direto pelo arquivo):
-
-```bash
-# dentro da pasta do projeto
-python3 -m http.server 8000
-# abra http://localhost:8000
-```
-
-Ou use a extensão Live Server do VS Code.
-
-## Estrutura
-
-```
-index.html
-css/         style.css (base) e secoes.css (mundos, ficha, ingressos, rodapé)
-js/          main.js, personagens.js, secoes.js, raios.js, scene.js (3D)
-assets/      imagens, fontes, vídeos, áudios e o modelo do martelo
-```
 
 ## Publicação
 
@@ -53,3 +33,10 @@ Site estático, publicado na Vercel sem build command.
 
 **Douglas Rigol** — desenvolvedor front-end, Torres – RS
 [linkedin.com/in/douglas-rigol](https://linkedin.com/in/douglas-rigol)
+
+
+<img width="1470" height="869" alt="Captura de Tela 2026-11-26 às 18 40 57" src="https://github.com/user-attachments/assets/471b9d0b-ab1a-4206-b1de-31794b87cc2b" />
+
+<img width="1470" height="860" alt="Captura de Tela 2026-11-26 às 18 41 22" src="https://github.com/user-attachments/assets/b4c1221a-a9d4-471d-9683-2d11b8757983" />
+
+<img width="1470" height="872" alt="Captura de Tela 2026-11-26 às 18 41 55" src="https://github.com/user-attachments/assets/8c78c091-664e-44fb-addb-6ab03b2891dd" />
