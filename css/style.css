@@ -1434,3 +1434,46 @@ ul {
   transform: translateY(-3px);
   box-shadow: 0 0 0 1px rgba(220,242,255,.9) inset, 0 14px 40px -6px rgba(70,150,255,.85), 0 0 54px -2px rgba(110,185,255,.8);
 }
+
+/* ============================================================
+   CELULAR (até 767 px) — HERO com o vídeo na horizontal
+   Texto e botão ficam em cima; o vídeo (16:9) aparece inteiro logo abaixo,
+   com as bordas dissolvendo no fundo do site.
+   ============================================================ */
+@media (max-width: 767px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: 104px;
+    padding-bottom: 36px;
+  }
+  .hero__content {
+    order: 1;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    gap: 22px;
+  }
+  .hero__text { align-items: center; text-align: center; max-width: 100%; }
+  .hero__title { font-size: clamp(30px, 10.8vw, 56px); }
+  .hero__subtitle { font-size: 13px; max-width: 300px; margin-top: 10px; }
+  .hero__actions { justify-content: center; }
+
+  .hero__bg {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 18px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+  }
+  .hero__bg-img, .hero__bg-video { object-position: center; }
+  .hero__bg-overlay { background: none; }
+}
+

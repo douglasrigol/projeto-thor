@@ -130,7 +130,9 @@
   // clique/toque na hero: o raio cai onde você tocou
   hero.addEventListener('click', function (e) {
     if (e.target.closest('a,button')) return;
-    var r = hero.getBoundingClientRect(); strike(e.clientX - r.left, e.clientY - r.top);
+    var hb = hero.querySelector('.hero__bg'), r = hb.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    // toque fora da área do fundo (no celular o vídeo fica abaixo do texto): raio aleatório
+    if (x < 0 || y < 0 || x > r.width || y > r.height) strike(); else strike(x, y);
   });
 
   /* ---------- faíscas no cursor ---------- */

@@ -361,3 +361,13 @@
 .fic__bg::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(rgba(0,9,20,.45), rgba(0,9,20,.45)), linear-gradient(90deg, rgba(0,9,20,.55), rgba(0,9,20,.2) 70%); }
 .fic .container { position: relative; z-index: 2; }
+
+/* ---------- celular: emendas entre as seções mais suaves ---------- */
+@media (max-width: 767px) {
+  /* o brilho do título não pode ser cortado pela borda da seção */
+  .cta-section { padding-top: 110px; }
+  /* rodapé: sem a linha azul nítida; o fundo nasce da mesma cor da seção de cima */
+  .foot { border-top: 0; background: linear-gradient(180deg, var(--bg) 0%, #000a18 140px, #00050d 100%); }
+  .foot::before { display: none; }
+}
+
