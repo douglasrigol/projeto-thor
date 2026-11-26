@@ -1,0 +1,11 @@
+.DS_Store
+*.bak
+*.bak-*
+index.html.bak-*
+css/*.bak-*
+assets/Captura de Tela*.png
+assets/THOR.jpg
+assets/ .jpg
+assets/fonts/Gravitas_One.zip
+assets/personagens/_antigos/
+node_modules/

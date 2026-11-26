@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thor: Ragnarok</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Mono:wght@400;500&family=Roboto+Condensed:wght@400&family=Roboto:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/secoes.css" />
+
+    <!-- Three.js ES module imports -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ===== PRELOADER ===== -->
+    <div id="preloader" class="preloader" aria-label="Carregando">
+      <div class="preloader__half preloader__half--l"></div>
+      <div class="preloader__half preloader__half--r"></div>
+      <div class="preloader__inner">
+        <img class="preloader__logo" id="preloaderLogo" src="assets/hammer-logo.png" alt="" />
+        <p class="preloader__word" id="preloaderWord">Invocando o trovão</p>
+        <p class="preloader__quote" id="preloaderQuote"></p>
+      </div>
+      <canvas class="preloader__bolt" id="preloaderBolt" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- ===== SITE WRAPPER ===== -->
+    <div id="site" class="site">
+      <!-- ===== HEADER ===== -->
+      <header class="header">
+        <div class="header__inner container">
+          <a href="#" class="header__logo">
+            <img
+              src="assets/hammer-logo.png"
+              alt="Thor"
+            />
+          </a>
+          <nav class="header__nav" id="headerNav">
+            <ul class="header__nav-list">
+              <li><a href="#trailer" class="header__nav-link">TRAILER</a></li>
+              <li><a href="#sobre" class="header__nav-link">SOBRE</a></li>
+              <li><a href="#personagens" class="header__nav-link">PERSONAGENS</a></li>
+              <li><a href="#mundos" class="header__nav-link">MUNDOS</a></li>
+              <li>
+                <a href="#ingressos" class="header__nav-link">INGRESSOS</a>
+              </li>
+            </ul>
+          </nav>
+          <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Ligar som">
+            <span></span><span></span><span></span><span></span>
+          </button>
+          <button class="header__burger" id="burgerBtn" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===== HERO ===== -->
+      <section class="hero">
+        <div class="hero__bg">
+          <img
+            src="assets/thor-bg.webp"
+            alt="Thor background"
+            class="hero__bg-img"
+          />
+          <!-- mobile bg -->
+          <img
+            src="assets/thor-bg.webp"
+            alt="Thor background mobile"
+            class="hero__bg-img hero__bg-img--mobile"
+          />
+          <!-- async bg video — loaded after page ready, fades in over the image -->
+          <video
+            id="heroVideo"
+            class="hero__bg-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+          ></video>
+          <div class="hero__bg-overlay"></div>
+        </div>
+        <div class="hero__content container">
+          <div class="hero__text">
+            <h1 class="hero__title" aria-label="Ragnarok"><span class="hero__letter">R</span><span class="hero__letter">a</span><span class="hero__letter">g</span><span class="hero__letter">n</span><span class="hero__letter">a</span><span class="hero__letter">r</span><span class="hero__letter">o</span><span class="hero__letter">k</span></h1>
+            <p class="hero__subtitle">
+              Ele não é um herói porque escolheu ser. Ele é um herói porque não
+              existe outra opção.
+            </p>
+          </div>
+          <div class="hero__actions">
+            <a href="#ingressos" class="btn btn--primary"
+              >GARANTA SEU INGRESSO</a
+            >
+            <a href="#trailer" class="btn btn--ghost">ASSISTA AO TRAILER</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TRAILER ===== -->
+      <section class="trailer-section" id="trailer">
+        <div class="container">
+          <div class="trailer-player" id="trailerPlayer">
+            <!-- Video (muted ambient loop by default) -->
+            <video
+              id="trailerVideo"
+              class="trailer-player__video"
+              src="assets/trailer.mp4"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="auto"
+            ></video>
+
+            <!-- Ambient overlay + large initial play button -->
+            <div class="trailer-ambient" id="trailerAmbient">
+              <div class="trailer-ambient__overlay"></div>
+              <button
+                class="trailer-ambient__play"
+                id="trailerPlayBtn"
+                aria-label="Reproduzir trailer"
+              >
+                <img
+                  src="assets/play-btn.png"
+                  alt=""
+                  class="trailer-ambient__play-icon"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+
+            <!-- Custom player controls (visible only after user activates player) -->
+            <div class="player-controls" id="playerControls">
+              <div class="player-controls__gradient"></div>
+              <div class="player-controls__body">
+                <!-- Seek bar -->
+                <div class="player-controls__progress">
+                  <div class="player-controls__track">
+                    <div
+                      class="player-controls__played"
+                      id="playerPlayed"
+                    ></div>
+                  </div>
+                  <input
+                    type="range"
+                    class="player-controls__seek"
+                    id="playerSeek"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.01"
+                    aria-label="Progresso do vídeo"
+                  />
+                </div>
+
+                <!-- Bottom row -->
+                <div class="player-controls__row">
+                  <div class="player-controls__left">
+                    <!-- Play / Pause -->
+                    <button
+                      class="player-controls__btn"
+                      id="playerPlayPause"
+                      aria-label="Play/Pause"
+                    >
+                      <svg
+                        class="player-icon player-icon--play"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                      <svg
+                        class="player-icon player-icon--pause"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <rect x="6" y="5" width="4" height="14" />
+                        <rect x="14" y="5" width="4" height="14" />
+                      </svg>
+                    </button>
+
+                    <!-- Volume -->
+                    <div class="player-controls__vol-wrap">
+                      <button
+                        class="player-controls__btn"
+                        id="playerMute"
+                        aria-label="Silenciar/Ativar som"
+                      >
+                        <svg
+                          class="player-icon player-icon--vol-on"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                          />
+                        </svg>
+                        <svg
+                          class="player-icon player-icon--vol-off"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
+                          />
+                        </svg>
+                      </button>
+                      <input
+                        type="range"
+                        class="player-controls__vol-slider"
+                        id="playerVolume"
+                        min="0"
+                        max="1"
+                        value="1"
+                        step="0.01"
+                        aria-label="Volume"
+                      />
+                    </div>
+
+                    <!-- Time -->
+                    <span class="player-controls__time" id="playerTime"
+                      >0:00 / 0:00</span
+                    >
+                  </div>
+
+                  <div class="player-controls__right">
+                    <!-- Fullscreen -->
+                    <button
+                      class="player-controls__btn"
+                      id="playerFullscreen"
+                      aria-label="Tela cheia"
+                    >
+                      <svg
+                        class="player-icon player-icon--expand"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"
+                        />
+                      </svg>
+                      <svg
+                        class="player-icon player-icon--compress"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <!-- /row -->
+              </div>
+              <!-- /body -->
+            </div>
+            <!-- /player-controls -->
+          </div>
+          <!-- /trailer-player -->
+        </div>
+      </section>
+
+      <!-- ===== LORE ===== -->
+
+      <section class="lore" id="sobre">
+        <div class="divMartelo"></div>
+        <div class="lore__bg">
+          <img
+            src="assets/bg-secoes.webp"
+            alt=""
+            class="lore__bg-img"
+            aria-hidden="true"
+          />
+          <div class="lore__bg-overlay"></div>
+        </div>
+
+        <div class="container lore__inner">
+          <p class="lore__quote lore__quote--left" data-aos="fade-right">
+            Thor Odinson não é apenas um guerreiro. É o filho de Asgard, o
+            portador do Mjolnir, o trovão que ecoa pelos Nove Reinos.
+          </p>
+          <p class="lore__quote lore__quote--right" data-aos="fade-left">
+            Quando a escuridão ameaça consumir tudo, não há exército, não há
+            estratégia
+          </p>
+          <p class="lore__quote lore__quote--center" data-aos="fade-up">
+            Há apenas ele, o martelo, e a tempestade que carrega dentro de si.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ===== PERSONAGENS ===== -->
+      <section class="cast" id="personagens" aria-label="Personagens">
+        <div class="container">
+          <header class="cast__head">
+            <p class="cast__eyebrow">Os personagens</p>
+            <h2 class="cast__title">Quem enfrenta o Ragnarok</h2>
+          </header>
+
+          <div class="cast__stage">
+            <div class="cast__card-wrap">
+              <div class="cast__card" id="castCard">
+                <img class="cast__img" id="castImg" src="assets/personagens/thor.webp" alt="" width="830" height="1212" />
+                <span class="cast__shine" aria-hidden="true"></span>
+                <span class="cast__flash" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="cast__info" aria-live="polite">
+              <p class="cast__count"><span id="castNum">01</span> / <span id="castTotal">09</span></p>
+              <p class="cast__role" id="castRole"></p>
+              <h3 class="cast__name" id="castName"></h3>
+              <p class="cast__actor" id="castActor"></p>
+              <p class="cast__desc" id="castDesc"></p>
+              <ul class="cast__stats" id="castStats"></ul>
+              <div class="cast__nav">
+                <button class="cast__arrow" id="castPrev" aria-label="Personagem anterior">←</button>
+                <button class="cast__arrow" id="castNext" aria-label="Próximo personagem">→</button>
+                <span class="cast__film" id="castFilm"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cast__thumbs" id="castThumbs" role="tablist" aria-label="Escolha um personagem"></div>
+          <p class="cast__credits">Pôsteres oficiais de divulgação de Thor: Ragnarok © Marvel Studios, usados apenas para fins de portfólio</p>
+        </div>
+      </section>
+
+      <!-- ===== MUNDOS ===== -->
+      <section class="sx wld" id="mundos" aria-label="Os mundos">
+        <div class="wld__bgs" aria-hidden="true">
+          <div class="wld__bg wld__bg--asgard is-on"></div>
+          <div class="wld__bg wld__bg--sakaar"></div>
+          <div class="wld__bg wld__bg--bifrost"></div>
+        </div>
+        <canvas class="wld__fx" id="wldFx" aria-hidden="true"></canvas>
+        <div class="wld__flash" id="wldFlash" aria-hidden="true"></div>
+        <div class="container wld__inner">
+          <header class="sx__head">
+            <p class="sx__eyebrow">Os mundos</p>
+            <h2 class="sx__title">Três mundos, um destino</h2>
+          </header>
+          <div class="wld__tabs" id="wldTabs" role="tablist" aria-label="Escolha um mundo"></div>
+          <div class="wld__stage" id="wldPanel" role="tabpanel" aria-live="polite">
+            <div class="wld__text">
+              <p class="wld__tag" id="wldTag"></p>
+              <h3 class="wld__name" id="wldName"></h3>
+              <p class="wld__desc" id="wldDesc"></p>
+              <ul class="wld__facts" id="wldFacts"></ul>
+            </div>
+            <figure class="wld__card" id="wldCard">
+              <img id="wldImg" src="assets/cenas/odin-corvos.webp" alt="" width="1000" height="1460" loading="lazy" />
+              <figcaption class="wld__who" id="wldWho"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FICHA TÉCNICA E PRÊMIOS ===== -->
+      <section class="sx fic" id="ficha" aria-label="Ficha técnica e prêmios">
+        <div class="fic__bg" aria-hidden="true"></div>
+        <div class="container">
+          <header class="sx__head">
+            <p class="sx__eyebrow">Ficha técnica</p>
+            <h2 class="sx__title">Os números do trovão</h2>
+          </header>
+          <div class="fic__counters">
+            <div class="fic__card"><span class="fic__num" data-to="130" data-suf=" min">130 min</span><span class="fic__lbl">Duração</span></div>
+            <div class="fic__card"><span class="fic__num" data-to="12" data-suf=" anos">12 anos</span><span class="fic__lbl">Classificação</span></div>
+            <div class="fic__card"><span class="fic__num" data-to="180" data-pre="US$ " data-suf=" mi">US$ 180 mi</span><span class="fic__lbl">Orçamento</span></div>
+            <div class="fic__card"><span class="fic__num" data-to="855" data-pre="US$ " data-suf=" mi">US$ 855 mi</span><span class="fic__lbl">Bilheteria mundial</span></div>
+            <div class="fic__card"><span class="fic__num" data-to="6">6</span><span class="fic__lbl">Prêmios vencidos</span></div>
+            <div class="fic__card"><span class="fic__num" data-to="50">50</span><span class="fic__lbl">Indicações</span></div>
+          </div>
+          <div class="fic__cols">
+            <div>
+              <h3 class="fic__h">Ficha técnica</h3>
+              <dl class="fic__specs">
+                <div class="fic__spec"><dt>Direção</dt><dd>Taika Waititi</dd></div>
+                <div class="fic__spec"><dt>Roteiro</dt><dd>Eric Pearson, Craig Kyle e Christopher L. Yost</dd></div>
+                <div class="fic__spec"><dt>Elenco</dt><dd>Chris Hemsworth, Tom Hiddleston, Cate Blanchett, Idris Elba, Jeff Goldblum, Tessa Thompson, Karl Urban, Mark Ruffalo e Anthony Hopkins</dd></div>
+                <div class="fic__spec"><dt>Produção</dt><dd>Kevin Feige</dd></div>
+                <div class="fic__spec"><dt>Fotografia</dt><dd>Javier Aguirresarobe</dd></div>
+                <div class="fic__spec"><dt>Trilha</dt><dd>Mark Mothersbaugh</dd></div>
+                <div class="fic__spec"><dt>Duração</dt><dd>2h10 (130 minutos)</dd></div>
+                <div class="fic__spec"><dt>Classificação</dt><dd>12 anos</dd></div>
+                <div class="fic__spec"><dt>Estreia no Brasil</dt><dd>26 de outubro de 2017</dd></div>
+                <div class="fic__spec"><dt>Distribuição</dt><dd>Walt Disney Studios Motion Pictures</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3 class="fic__h">Prêmios e indicações</h3>
+              <div class="fic__awards">
+                <div class="fic__award"><span class="fic__year">2018</span><div><b>Image Awards (NAACP)</b><span>Melhor ator coadjuvante: Idris Elba</span></div><span class="fic__badge fic__badge--win">Venceu</span></div>
+                <div class="fic__award"><span class="fic__year">2017</span><div><b>IGN Summer Movie Awards</b><span>Melhor filme de comédia</span></div><span class="fic__badge fic__badge--win">Venceu</span></div>
+                <div class="fic__award"><span class="fic__year">2018</span><div><b>Critics' Choice Awards</b><span>Melhores efeitos visuais</span></div><span class="fic__badge">Indicado</span></div>
+                <div class="fic__award"><span class="fic__year">2018</span><div><b>Kids' Choice Awards</b><span>Ator de cinema favorito: Chris Hemsworth</span></div><span class="fic__badge">Indicado</span></div>
+                <div class="fic__award"><span class="fic__year">2018</span><div><b>Teen Choice Awards</b><span>Ladrão de cena: Tom Hiddleston e Taika Waititi</span></div><span class="fic__badge">Indicado</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="sx__note">Totais de prêmios segundo o IMDb (6 vitórias e 50 indicações). Orçamento e bilheteria: Box Office Mojo e Wikipédia. Dados conferidos em novembro de 2026.</p>
+        </div>
+      </section>
+
+      <!-- ===== INGRESSOS ===== -->
+      <section class="sx tix" id="ingressos" aria-label="Compra de ingressos">
+        <div class="tix__bg" aria-hidden="true"></div>
+        <div class="container">
+          <header class="sx__head">
+            <p class="sx__eyebrow">Ingressos</p>
+            <h2 class="sx__title">Escolha a sua sessão</h2>
+          </header>
+          <div id="tixApp"><noscript><p class="sx__note">Ative o JavaScript para escolher cidade, cinema, sessão e formato.</p></noscript></div>
+        </div>
+      </section>
+
+      <!-- ===== CTA ===== -->
+      <section class="cta-section" id="final">
+        <div class="cta-section__bg">
+          <img
+            src="assets/footer-bg.webp"
+            class="cta-section__bg-img"
+          />
+          <!-- async bg video — loaded after page ready, fades in over the image -->
+          <video
+            id="ctaVideo"
+            class="cta-section__bg-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+          ></video>
+          <div class="cta-section__bg-gradient"></div>
+        </div>
+        <div class="container cta-section__inner">
+          <div class="cta-section__content">
+            <h2 class="cta-section__title">
+              A TEMPESTADE CHEGA AOS CINEMAS
+            </h2>
+            <p class="cta-section__subtitle">
+              Uma vez na vida, você assiste a algo que não esquece. Esse é o
+              momento.
+            </p>
+            <div class="cta-section__actions">
+              <a href="#ingressos" class="btn btn--primary">GARANTA SEU INGRESSO</a>
+              <a href="#trailer" class="btn btn--ghost">ASSISTA AO TRAILER</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RODAPÉ ===== -->
+      <footer class="foot" id="rodape">
+        <div class="container">
+          <div class="foot__top">
+            <div class="foot__brand">
+              <img src="assets/hammer-logo.png" alt="Thor" />
+              <p>Um site de fã sobre Thor: Ragnarok, feito com muito trovão, GSAP e three.js.</p>
+              <div class="foot__quote" id="footQuote"></div>
+            </div>
+            <nav class="foot__col" aria-label="Navegue">
+              <h4>Navegue</h4>
+              <ul>
+                <li><a href="#trailer">Trailer</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#personagens">Personagens</a></li>
+              </ul>
+            </nav>
+            <nav class="foot__col" aria-label="Conheça">
+              <h4>Conheça</h4>
+              <ul>
+                <li><a href="#mundos">Mundos</a></li>
+                <li><a href="#ficha">Ficha técnica</a></li>
+                <li><a href="#ingressos">Ingressos</a></li>
+              </ul>
+            </nav>
+            <div class="foot__col">
+              <h4>Siga a Marvel</h4>
+              <div class="foot__social">
+                <a href="https://www.instagram.com/marvel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Marvel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+                <a href="https://x.com/marvel" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) da Marvel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg></a>
+                <a href="https://www.youtube.com/@marvel" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Marvel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z"/></svg></a>
+                <a href="https://www.facebook.com/marvel/" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Marvel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4 1.5-4 4.1v2.4H8.5V13h2.9v8z"/></svg></a>
+                <a href="https://www.tiktok.com/@marvel" target="_blank" rel="noopener noreferrer" aria-label="TikTok da Marvel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11a3.6 3.6 0 1 1-3.6-3.6M14 3.5c.3 2.5 1.9 4.2 4.6 4.4"/></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="foot__credits">
+            <div><h5>Filme</h5><p>Thor: Ragnarok (2017), dirigido por Taika Waititi. Produção de Kevin Feige para a Marvel Studios, distribuição da Walt Disney Studios Motion Pictures.</p></div>
+            <div><h5>Imagens</h5><p>Pôsteres e artes de divulgação © Marvel Studios. Fotos de elenco por seus respectivos autores. Usados apenas para fins de portfólio.</p></div>
+            <div><h5>Desenvolvimento</h5><p>Design e código por <a href="https://www.linkedin.com/in/douglas-rigol" target="_blank" rel="noopener noreferrer">Douglas Rigol</a>, desenvolvedor front-end em Torres, RS.</p></div>
+          </div>
+
+          <p class="foot__legal">Thor, Ragnarok e todos os personagens relacionados são marcas e propriedade da Marvel Studios / The Walt Disney Company. Este é um projeto de fã, sem fins lucrativos, criado para estudo e portfólio. Não é afiliado, patrocinado nem endossado pela Marvel ou pela Disney. Os cinemas, sessões e preços da área de ingressos são fictícios e nenhuma compra real é feita.</p>
+
+          <div class="foot__bar">
+            <span>© 2026 Douglas Rigol. Projeto de fã, sem fins comerciais.</span>
+            <a class="foot__top-btn" href="#" aria-label="Voltar ao topo">↑ Voltar ao topo</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- /site -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/personagens.js"></script>
+    <script src="js/secoes.js"></script>
+    <script src="js/raios.js"></script>
+    <script type="module" src="js/scene.js"></script>
+  </body>
+</html>
