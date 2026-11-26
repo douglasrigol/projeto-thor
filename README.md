@@ -25,15 +25,6 @@ Site de fã inspirado no filme **Thor: Ragnarok** (2017), com visual de tempesta
 - Fontes **Gravitas One**, **Bebas Neue** e **Roboto Mono**
 
 
-## Publicação
-
-Site estático, publicado na Vercel sem build command: **[projeto-thor.vercel.app](https://projeto-thor.vercel.app)**
-
-## Autor
-
-**Douglas Rigol** — desenvolvedor front-end, Torres – RS
-[linkedin.com/in/douglas-rigol](https://linkedin.com/in/douglas-rigol)
-
 
 <img width="1470" height="869" alt="Captura de Tela 2026-11-26 às 18 40 57" src="https://github.com/user-attachments/assets/471b9d0b-ab1a-4206-b1de-31794b87cc2b" />
 
