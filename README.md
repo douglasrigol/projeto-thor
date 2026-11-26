@@ -1,4 +1,4 @@
-# Thor: Ragnarok — Fã-site
+# Thor: Ragnarok 
 
 Site de fã inspirado no filme **Thor: Ragnarok** (2017), com visual de tempestade, raios que reagem ao clique e um martelo 3D. É um projeto de estudo e portfólio, feito para treinar animação, 3D no navegador e interfaces imersivas.
 
